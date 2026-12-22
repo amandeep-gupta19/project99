@@ -1,0 +1,13 @@
+# Local chat database (keep user test chats private)
+data/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+
+# Dependencies & Build
+node_modules/
+.vercel/
+.env
+.env.local
+*.log

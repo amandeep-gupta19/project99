@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitaraVani — Live Vedic Love &amp; Relationship Astrology</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <meta name="description" content="Chat live with Vedic Astrologers about breakup recovery, ex comeback timing, love marriage, and relationship guidance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Cosmic Starfield & Aurora Mesh -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="aurora aurora-3" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Top Bar (ONLY Start & Chat) -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <button id="brandHomeBtn" class="brand" type="button" title="Back to Start Screen">
+        <span class="brand-logo-wrap">
+          <img src="logo.svg" alt="SitaraVani SV Logo" class="brand-logo-img" />
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">SitaraVani</span>
+          <span class="brand-sub" data-i18n="brandSub">Vedic Love &amp; Destiny</span>
+        </div>
+      </button>
+
+      <!-- Clean 2-Tab Pill Nav: Start & Chat ONLY -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button class="nav-tab active" data-target="portal-section">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+          <span data-i18n="navHome">Start</span>
+        </button>
+        <button class="nav-tab" data-target="chat-section">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-i18n="navChat">Chat</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="pill-btn" title="Switch Hinglish / English">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">Hinglish</span>
+        </button>
+        <button id="openProfileBtn" class="pill-btn gold-outline" title="Your Birth Details">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/></svg>
+          <span id="profileBtnText" data-i18n="addKundli">My Kundli</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-shell">
+    <!-- =========================================================
+         1. START PORTAL: CENTER START BUTTON + POPPING QUESTIONS
+         ========================================================= -->
+    <section id="portal-section" class="app-section active portal-stage">
+      <div id="popStage" class="pop-stage" aria-label="Trending Astrology Questions">
+        <div class="cosmic-rings" aria-hidden="true">
+          <span class="ring ring-1"></span>
+          <span class="ring ring-2"></span>
+          <span class="ring ring-3"></span>
+        </div>
+
+        <div id="popBubblesLayer" class="pop-bubbles-layer"></div>
+
+        <div class="center-core">
+          <img src="logo.svg" alt="SitaraVani" class="portal-monogram" />
+          <div class="live-chip">
+            <span class="pulse-dot"></span>
+            <span data-i18n="liveBadge">24×7 Live Vedic &amp; Tarot Consultation</span>
+          </div>
+
+          <h1 class="portal-title" data-i18n="portalTitle">
+            Apne Dil Ka <span class="gradient-text">Sawaal Poochein</span>
+          </h1>
+          <p class="portal-sub" data-i18n="portalSub">
+            Breakup ke baad wapsi, ex ke dil ka haal, aur love marriage guidance — bas Start dabayein ya aas-paas ke kisi bhi question par tap karein.
+          </p>
+
+          <div class="start-btn-wrap" style="margin-bottom: 0;">
+            <span class="start-halo" aria-hidden="true"></span>
+            <button id="centerStartBtn" class="center-start-btn" type="button">
+              <span class="start-btn-glow" aria-hidden="true"></span>
+              <svg class="ui-icon start-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span class="start-btn-label" data-i18n="startBtnLabel">Start Consultation</span>
+              <svg class="ui-icon start-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. LIVE ASTROLOGER CHAT
+         ========================================================= -->
+    <section id="chat-section" class="app-section workspace-wrap">
+      <div class="chat-layout">
+        <aside class="glass-card sidebar-card">
+          <h2 class="card-heading" data-i18n="chooseAstro">Select Your Astrologer</h2>
+          <div id="astrologerList" class="astrologer-list"></div>
+
+          <div class="mini-profile-box" id="miniProfileBox">
+            <div class="mini-profile-header">
+              <span class="inline-icon-label">
+                <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/></svg>
+                <span data-i18n="yourCosmicProfile">Aapki Birth Profile</span>
+              </span>
+              <button class="text-link" id="editProfileInline" data-i18n="editBtn">Edit</button>
+            </div>
+            <div id="miniProfileSummary" class="mini-profile-body"></div>
+          </div>
+
+          <div class="trust-note">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0;margin-top:2px;color:var(--gold);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="privacyNote">100% Private — Aapki chats aur birth details bilkul confidential rehti hain.</span>
+          </div>
+        </aside>
+
+        <div class="glass-card chat-panel">
+          <div class="chat-header">
+            <div class="chat-astro-info">
+              <div class="astro-avatar-lg" id="activeAstroAvatar"></div>
+              <div>
+                <h3 id="activeAstroName">Acharya Raghav Shastri</h3>
+                <p id="activeAstroTitle" class="muted-text">Love &amp; Breakup Reunion Specialist • <span class="online-text">Online</span></p>
+              </div>
+            </div>
+            <div class="chat-header-actions">
+              <span id="aiModeBadge" class="mode-badge">Live Consultation</span>
+              <button id="clearChatBtn" class="small-ghost-btn" title="Start Fresh Chat" data-i18n="clearChat">New Chat</button>
+              <button id="closeChatBtn" class="icon-btn" title="Close Chat & Reset" aria-label="Close Chat">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+          <div class="quick-prompts-wrap">
+            <span class="qp-label" data-i18n="popularQ">Popular Sawaal (Tap karke poochein):</span>
+            <div class="quick-prompts" id="quickPrompts"></div>
+          </div>
+
+          <form id="chatForm" class="chat-input-bar">
+            <input
+              type="text"
+              id="chatInput"
+              autocomplete="off"
+              placeholder="Apna sawaal likhein... jaise 'Mera boyfriend breakup ke baad kab aayega?'"
+              required
+            />
+            <button type="submit" class="primary-btn send-btn">
+              <span data-i18n="sendBtn">Send</span>
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>SitaraVani</strong> — Modern Vedic Love &amp; Destiny Consultation.</p>
+  </footer>
+
+  <!-- MODAL 1: USER BIRTH PROFILE -->
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-backdrop" data-close="profileModal"></div>
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3 id="profileModalTitle" data-i18n="profileModalTitle">Apni Birth Details (Personalized Readings)</h3>
+        <button class="icon-btn" data-close="profileModal" aria-label="Close">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="profName" data-i18n="yourNameLbl">Aapka Naam</label>
+            <input id="profName" type="text" placeholder="e.g. Simran" />
+          </div>
+          <div class="field">
+            <label for="profDob" data-i18n="yourDobLbl">Date of Birth</label>
+            <input id="profDob" type="date" />
+          </div>
+          <div class="field">
+            <label for="profTime" data-i18n="birthTimeLbl">Birth Time (Optional)</label>
+            <input id="profTime" type="time" />
+          </div>
+          <div class="field">
+            <label for="profCity" data-i18n="birthCityLbl">Birth City (Optional)</label>
+            <input id="profCity" type="text" placeholder="e.g. Delhi, Mumbai, Jaipur" />
+          </div>
+          <div class="field full-span">
+            <label for="profPartner" data-i18n="partnerNameOpt">Partner / Ex / Crush ka Naam (Optional)</label>
+            <input id="profPartner" type="text" placeholder="e.g. Kabir" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="small-ghost-btn" data-close="profileModal" data-i18n="cancelBtn">Cancel</button>
+          <button type="submit" class="primary-btn" data-i18n="saveProfileBtn">Save Kundli Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="astro-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

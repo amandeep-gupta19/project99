@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitaraVani — Astrologer Live Reply Desk</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <div class="brand-logo-wrap">
+        <img src="logo.svg" alt="SitaraVani SV Logo" class="brand-logo-img" />
+      </div>
+      <div>
+        <h1>SitaraVani Astrologer Desk</h1>
+        <p>Reply directly as Acharya Raghav, Tarot Meera &amp; Pandit Vikram</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <label class="mode-toggle" title="ON = You reply manually. OFF = Human-like Auto Astrologer replies.">
+        <input type="checkbox" id="manualModeToggle" />
+        <span class="toggle-slider"></span>
+        <span id="manualModeLabel">Human Auto-Chat: ON</span>
+      </label>
+      <a href="/api/export" class="ghost-btn" download="sitaravani-chats-export.json" title="Download all stored chats">
+        <span>Export Chats</span>
+      </a>
+      <a href="/" target="_blank" class="ghost-btn">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Open User Website</span>
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="desk-grid">
+    <!-- LEFT COLUMN: ASTROLOGER FILTER + INCOMING USER CHATS -->
+    <aside class="panel inbox-panel">
+      <div class="panel-head">
+        <h2 class="inline-label">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span>Live User Chats</span>
+        </h2>
+        <span id="totalUnreadBadge" class="unread-pill hidden">0 new</span>
+      </div>
+
+      <div class="astro-filter-bar" id="astroFilterBar">
+        <button class="filter-chip active" data-astro="all">All</button>
+        <button class="filter-chip" data-astro="raghav">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+          <span>Raghav</span>
+        </button>
+        <button class="filter-chip" data-astro="meera">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Meera</span>
+        </button>
+        <button class="filter-chip" data-astro="vikram">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/></svg>
+          <span>Vikram</span>
+        </button>
+      </div>
+
+      <div id="sessionsList" class="sessions-list"></div>
+    </aside>
+
+    <!-- CENTER COLUMN: LIVE CONVERSATION WINDOW -->
+    <section class="panel chat-panel">
+      <div id="activeChatHeader" class="chat-head">
+        <div class="chat-head-info">
+          <div id="chatAstroBadge" class="astro-badge"></div>
+          <div>
+            <h3 id="chatUserTitle">Select a User Chat</h3>
+            <p id="chatUserMeta" class="muted">Left side se incoming chat click karein reply karne ke liye</p>
+          </div>
+        </div>
+        <div class="chat-head-actions">
+          <button id="deleteSessionBtn" class="danger-ghost-btn hidden" title="Clear this chat">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            <span>Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="adminMessages" class="messages-feed">
+        <div class="empty-chat-state">
+          <div class="empty-icon-circle">
+            <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <h3>Astrologer Reply Desk Ready</h3>
+          <p>Left list mein kisi bhi user par click karein — aap seedha unke chosen astrologer (Acharya Raghav, Tarot Meera, ya Pandit Vikram) bankar live baat kar sakte hain.</p>
+        </div>
+      </div>
+
+      <form id="adminReplyForm" class="reply-composer">
+        <div class="replying-as-bar">
+          <span id="replyingAsLabel">Replying as: <strong>Select a chat first</strong></span>
+          <span class="hint-text">Right side ke Pre-Templates click karke instant reply karein</span>
+        </div>
+        <div class="composer-row">
+          <textarea
+            id="adminReplyInput"
+            rows="2"
+            placeholder="Apna reply likhein ya right side se Pre-Template select karein..."
+            disabled
+          ></textarea>
+          <button type="submit" id="adminSendBtn" class="send-btn" disabled>
+            <span>Send Reply</span>
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RIGHT COLUMN: PRE-TEMPLATE MESSAGES LIBRARY -->
+    <aside class="panel templates-panel">
+      <div class="panel-head">
+        <h2 class="inline-label">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Pre-Template Messages</span>
+        </h2>
+        <button id="openAddTplBtn" class="add-btn">
+          <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>New</span>
+        </button>
+      </div>
+
+      <div class="tpl-categories" id="tplCategories">
+        <button class="cat-chip active" data-cat="all">All</button>
+        <button class="cat-chip" data-cat="intro">Intro</button>
+        <button class="cat-chip" data-cat="breakup">Breakup</button>
+        <button class="cat-chip" data-cat="tarot">Tarot</button>
+        <button class="cat-chip" data-cat="marriage">Shadi</button>
+        <button class="cat-chip" data-cat="upay">Upay</button>
+        <button class="cat-chip" data-cat="custom">Custom</button>
+      </div>
+
+      <div id="templatesList" class="templates-list"></div>
+    </aside>
+  </main>
+
+  <!-- ADD CUSTOM TEMPLATE MODAL -->
+  <div id="addTplModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeAddTplBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Create Pre-Template Message</h3>
+        <button id="closeAddTplBtn" class="icon-close" aria-label="Close">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="addTplForm">
+        <div class="field">
+          <label for="tplLabel">Short Title</label>
+          <input id="tplLabel" type="text" placeholder="e.g. Ex Wapsi in 10 Days" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tplCategory">Category</label>
+            <select id="tplCategory">
+              <option value="custom">Custom</option>
+              <option value="breakup">Breakup / Ex</option>
+              <option value="tarot">Tarot</option>
+              <option value="marriage">Shadi / Kundli</option>
+              <option value="upay">Upay</option>
+              <option value="intro">Intro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tplAstro">Astrologer</label>
+            <select id="tplAstro">
+              <option value="all">All 3 Astrologers</option>
+              <option value="raghav">Acharya Raghav</option>
+              <option value="meera">Tarot Meera</option>
+              <option value="vikram">Pandit Vikram</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tplText">Full Message Text</label>
+          <textarea id="tplText" rows="4" placeholder="Apna ready-made astrologer message yahan likhein..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelAddTplBtn" class="ghost-btn">Cancel</button>
+          <button type="submit" class="send-btn">Save Template</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

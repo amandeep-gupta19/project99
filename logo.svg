@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="SitaraVani SV Logo">
+  <defs>
+    <linearGradient id="svLux" x1="15%" y1="8%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f9dfa0" />
+      <stop offset="100%" stop-color="#f4c15d" />
+    </linearGradient>
+
+    <!-- Mask creates crisp interlocking gaps where S weaves across V -->
+    <mask id="vCutout">
+      <rect width="120" height="120" fill="white" />
+      <path
+        d="M 69 37
+           C 76 28, 73 13, 59 12
+           C 46 11, 40 23, 44 33
+           C 47 41, 57 48, 66 56
+           C 77 65, 86 72, 86 84
+           C 86 98, 74 109, 60 109
+           C 45 109, 34 98, 34 84
+           C 34 72, 40 63, 49 58"
+        stroke="black"
+        stroke-width="14.5"
+        stroke-linecap="butt"
+        stroke-linejoin="round"
+        fill="none"
+      />
+    </mask>
+  </defs>
+
+  <!-- Interlocked V: bold left serif stroke + refined right stroke -->
+  <g mask="url(#vCutout)">
+    <!-- Bold left diagonal + classic serif cap -->
+    <path
+      d="M 16 18 L 38 18 L 36 22.5 L 32.5 22.5 L 60 80 L 60 95 L 22 22.5 L 18 22.5 Z"
+      fill="url(#svLux)"
+    />
+    <!-- Refined right diagonal + subtle serif cap -->
+    <path
+      d="M 88 18 L 104 18 L 101.5 22.5 L 97.5 22.5 L 60 95 L 60 80 L 90.5 22.5 L 87 22.5 Z"
+      fill="url(#svLux)"
+    />
+  </g>
+
+  <!-- Sweeping S with lower circular halo cradling V's apex -->
+  <path
+    d="M 69 37
+       C 76 28, 73 13, 59 12
+       C 46 11, 40 23, 44 33
+       C 47 41, 57 48, 66 56
+       C 77 65, 86 72, 86 84
+       C 86 98, 74 109, 60 109
+       C 45 109, 34 98, 34 84
+       C 34 72, 40 63, 49 58"
+    stroke="url(#svLux)"
+    stroke-width="7.4"
+    stroke-linecap="butt"
+    stroke-linejoin="round"
+    fill="none"
+  />
+</svg>
