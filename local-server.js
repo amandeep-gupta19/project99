@@ -4,6 +4,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const DATA_DIR = path.join(ROOT, 'data');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
 
@@ -365,12 +366,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   // =========================================================
-  // STATIC FILE SERVING
+  // STATIC FILE SERVING (from public/)
   // =========================================================
-  const safePath = path.normalize(pathname === '/' ? '/index.html' : pathname).replace(/^(\.\.[/\\])+/, '');
-  const filePath = path.join(ROOT, safePath);
+  const mappedPath = pathname === '/' ? '/index.html' : (pathname === '/admin' ? '/admin.html' : pathname);
+  const safePath = path.normalize(mappedPath).replace(/^(\.\.[/\\])+/, '');
+  const filePath = path.join(PUBLIC_DIR, safePath);
 
-  if (!filePath.startsWith(ROOT)) {
+  if (!filePath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     return res.end('Forbidden');
   }

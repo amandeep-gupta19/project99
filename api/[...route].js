@@ -1,7 +1,7 @@
 /**
- * SitaraVani — Vercel Serverless API Handler
- * Supports permanent storage via Upstash Redis / Vercel KV (when env vars are set)
- * and automatic fallback to /tmp/sitaravani-store.json for zero-config deployments.
+ * SitaraVani — Vercel Native Catch-All Serverless API (/api/*)
+ * Persists permanently in Upstash Redis / Vercel KV when configured,
+ * and falls back cleanly to /tmp/sitaravani-store.json out of the box.
  */
 const fs = require('fs');
 const path = require('path');
@@ -96,6 +96,15 @@ function getRedisConfig() {
   return url && token ? { url: url.replace(/\/$/, ''), token } : null;
 }
 
+function normalizeStore(parsed) {
+  const base = getDefaultStore();
+  return {
+    config: parsed && parsed.config ? { manualMode: Boolean(parsed.config.manualMode) } : base.config,
+    sessions: parsed && parsed.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
+    templates: parsed && Array.isArray(parsed.templates) && parsed.templates.length > 0 ? parsed.templates : base.templates
+  };
+}
+
 async function readStore() {
   const redis = getRedisConfig();
   if (redis) {
@@ -125,15 +134,6 @@ async function readStore() {
   return getDefaultStore();
 }
 
-function normalizeStore(parsed) {
-  const base = getDefaultStore();
-  return {
-    config: parsed?.config ? { manualMode: Boolean(parsed.config.manualMode) } : base.config,
-    sessions: parsed?.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
-    templates: Array.isArray(parsed?.templates) && parsed.templates.length > 0 ? parsed.templates : base.templates
-  };
-}
-
 async function writeStore(data) {
   const serialized = JSON.stringify(data);
   const redis = getRedisConfig();
@@ -157,11 +157,15 @@ async function writeStore(data) {
 }
 
 function nowTimeStr() {
-  return new Date().toLocaleTimeString('en-IN', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Kolkata'
-  });
+  try {
+    return new Date().toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Kolkata'
+    });
+  } catch (_) {
+    return new Date().toISOString().slice(11, 16);
+  }
 }
 
 async function parseJsonBody(req) {
@@ -191,11 +195,7 @@ function sendJson(res, status, data) {
 module.exports = async function handler(req, res) {
   try {
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
-    const routeParam = parsedUrl.searchParams.get('route');
-    let subPath = routeParam !== null
-      ? '/' + routeParam.replace(/^\/+/, '')
-      : parsedUrl.pathname.replace(/^\/api/, '') || '/';
-
+    const subPath = parsedUrl.pathname.replace(/^\/api/, '') || '/';
     const method = (req.method || 'GET').toUpperCase();
 
     if (subPath === '/config' && method === 'GET') {

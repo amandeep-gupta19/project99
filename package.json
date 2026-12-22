@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "SitaraVani — Modern Vedic Love & Relationship Astrology Website with Live Astrologer Reply Desk",
   "private": true,
+  "type": "commonjs",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node local-server.js"
   },
   "engines": {
     "node": ">=18.0.0"
