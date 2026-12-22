@@ -258,7 +258,7 @@
 
     listEl.innerHTML = sorted.map(t => {
       const isRec = activeAstro && t.astro === activeAstro;
-      const cleanLabel = t.label.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\u2600-\u27BF\s]+/u, '').trim() || t.label;
+      const cleanLabel = String(t.label || '').replace(/^[^a-zA-Z0-9]+/, '').trim() || t.label;
       return `
         <div class="tpl-card ${isRec ? 'recommended' : ''}">
           <div class="tpl-top">

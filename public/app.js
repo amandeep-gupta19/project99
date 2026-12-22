@@ -300,17 +300,16 @@
 
   function switchSection(targetId) {
     state.activeSection = targetId;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === targetId);
     });
     document.querySelectorAll('.app-section').forEach(sec => {
       sec.classList.toggle('active', sec.id === targetId);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (targetId === 'chat-section') {
-      const inp = document.getElementById('chatInput');
-      if (inp) inp.focus();
-    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   // =========================================================
@@ -648,14 +647,17 @@ Rules:
       });
     });
 
-    // Clicking anywhere on the Start Portal opens the Chat Box
+    // On desktop only: clicking open space or pressing Enter on Start opens Chat Box
+    const isDesktopPointer = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     document.getElementById('portal-section').addEventListener('click', e => {
+      if (!isDesktopPointer()) return;
       if (e.target.closest('.pop-bubble, #centerStartBtn')) return;
       switchSection('chat-section');
     });
 
-    // Pressing Enter, Space, or typing any letter on Start opens Chat Box
     document.addEventListener('keydown', e => {
+      if (!isDesktopPointer()) return;
       if (state.activeSection !== 'portal-section') return;
       if (!document.getElementById('profileModal').classList.contains('hidden')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -663,10 +665,6 @@ Rules:
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         switchSection('chat-section');
-      } else if (e.key.length === 1) {
-        switchSection('chat-section');
-        const inp = document.getElementById('chatInput');
-        if (inp) inp.focus();
       }
     });
 
@@ -688,8 +686,6 @@ Rules:
 
     document.getElementById('clearChatBtn').addEventListener('click', () => {
       resetFreshSession();
-      const inp = document.getElementById('chatInput');
-      if (inp) inp.focus();
     });
 
     document.getElementById('closeChatBtn').addEventListener('click', () => {
